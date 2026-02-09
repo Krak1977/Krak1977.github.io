@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Iniciar sesión - Google</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Google Sans', Roboto, Arial, sans-serif;
+      background: #f6f8fa;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #202124;
+    }
+    .container {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 420px;
+      padding: 48px 40px 36px;
+      text-align: center;
+    }
+    .logo img {
+      width: 92px;
+      height: auto;
+      margin-bottom: 32px;
+    }
+    h1 {
+      font-size: 24px;
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      color: #5f6368;
+      font-size: 16px;
+      margin-bottom: 32px;
+    }
+    .form-group {
+      margin-bottom: 24px;
+      position: relative;
+    }
+    label {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      color: #5f6368;
+      font-size: 16px;
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+    input {
+      width: 100%;
+      padding: 20px 48px 4px 16px;
+      border: 1px solid #dadce0;
+      border-radius: 8px;
+      font-size: 16px;
+      outline: none;
+    }
+    input:focus {
+      border-color: #1a73e8;
+      box-shadow: 0 0 0 2px rgba(26,115,232,0.3);
+    }
+    input:focus + label,
+    input:not(:placeholder-shown) + label {
+      top: 8px;
+      font-size: 12px;
+      color: #1a73e8;
+    }
+    .password-toggle {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: #5f6368;
+      font-size: 20px;
+      cursor: pointer;
+      padding: 0;
+    }
+    .btn {
+      background: #1a73e8;
+      color: white;
+      border: none;
+      border-radius: 24px;
+      padding: 12px 24px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 16px;
+    }
+    .btn:hover {
+      background: #185abc;
+    }
+    .error {
+      color: #d93025;
+      font-size: 14px;
+      margin-top: 8px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="logo">
+      <img src="https://www.google.com/images/branding/googlelogo/1x/googlelogo_color_272x92dp.png" alt="Google">
+    </div>
+    <h1>Iniciar sesión</h1>
+    <p class="subtitle">Usa tu cuenta de Google</p>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <input type="email" id="email" placeholder=" " required autocomplete="email">
+        <label for="email">Correo electrónico o teléfono</label>
+      </div>
+
+      <div class="form-group">
+        <input type="password" id="password" placeholder=" " required>
+        <label for="password">Contraseña</label>
+        <button type="button" class="password-toggle material-icons" data-target="password">visibility_off</button>
+      </div>
+
+      <div class="error" id="errorMsg">Introduce una contraseña</div>
+
+      <button type="submit" class="btn">Siguiente</button>
+    </form>
+  </div>
+
+  <script>
+    // Mostrar / ocultar contraseña (botón del ojo)
+    document.querySelectorAll('.password-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.target;
+        const input = document.getElementById(target);
+        if (input.type === 'password') {
+          input.type = 'text';
+          btn.textContent = 'visibility';
+        } else {
+          input.type = 'password';
+          btn.textContent = 'visibility_off';
+        }
+      });
+    });
+
+    // Al pulsar "Siguiente"
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const pw = document.getElementById('password').value.trim();
+      const error = document.getElementById('errorMsg');
+
+      if (pw === '') {
+        error.textContent = "Introduce una contraseña";
+        error.style.display = 'block';
+        return;
+      }
+
+      error.style.display = 'none';
+
+      // Abrir nueva pestaña con advertencia + contraseña
+      const nuevaVentana = window.open('', '_blank');
+      if (nuevaVentana) {
+        nuevaVentana.document.write(`
+          <!DOCTYPE html>
+          <html lang="es">
+          <head>
+            <meta charset="UTF-8">
+            <title>¡Advertencia!</title>
+            <style>
+              body {
+                font-family: Arial, sans-serif;
+                background: #fff3f3;
+                color: #c5221f;
+                padding: 60px 20px;
+                text-align: center;
+                line-height: 1.6;
+                font-size: 18px;
+              }
+              h1 {
+                font-size: 36px;
+                margin-bottom: 24px;
+              }
+              .warning-box {
+                background: white;
+                border: 3px solid #c5221f;
+                border-radius: 12px;
+                padding: 32px;
+                margin: 40px auto;
+                max-width: 700px;
+              }
+              .pass {
+                font-size: 28px;
+                font-family: monospace;
+                word-break: break-all;
+                margin: 32px 0;
+                padding: 16px;
+                background: #ffebee;
+                border-radius: 8px;
+              }
+              p.important {
+                font-weight: bold;
+                font-size: 22px;
+                margin-top: 40px;
+              }
+            </style>
+          </head>
+          <body>
+            <h1>¡TEN CUIDADO!</h1>
+            <div class="warning-box">
+              <p>Ten cuidado dónde pones tu contraseña.<br>
+                 Esta página puede ser falsa como esta.</p>
+              <div class="pass">
+                Contraseña que acabas de escribir:<br>
+                <strong>${pw}</strong>
+              </div>
+              <p class="important">Nunca pongas tu contraseña real en páginas sospechosas.</p>
+            </div>
+          </body>
+          </html>
+        `);
+        nuevaVentana.document.close();
+      } else {
+        alert("No se pudo abrir la ventana nueva.\nPor favor, permite ventanas emergentes para este sitio.");
+      }
+    });
+  </script>
+</body>
+</html>
